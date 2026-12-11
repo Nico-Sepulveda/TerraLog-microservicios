@@ -7,6 +7,8 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 @SpringBootApplication
 public class MsUsuariosApplication {
@@ -16,7 +18,12 @@ public class MsUsuariosApplication {
     }
 
     @Bean
-    CommandLineRunner datosIniciales(UsuarioRepositorio repo) {
+    PasswordEncoder codificador() {
+        return new BCryptPasswordEncoder();
+    }
+
+    @Bean
+    CommandLineRunner datosIniciales(UsuarioRepositorio repo, PasswordEncoder codificador) {
         return args -> {
             if (repo.count() == 0) {
                 String c = "terralog123";
@@ -33,6 +40,12 @@ public class MsUsuariosApplication {
                     new Usuario("Natalia Escobar Fierro", "12.950.684-9", "nescobar@cerroalto.cl", c, "CLIENTE", 3L)
                 ));
             }
+            repo.findAll().stream()
+                .filter(u -> u.getClave() != null && !u.getClave().startsWith("$2"))
+                .forEach(u -> {
+                    u.setClave(codificador.encode(u.getClave()));
+                    repo.save(u);
+                });
         };
     }
 }

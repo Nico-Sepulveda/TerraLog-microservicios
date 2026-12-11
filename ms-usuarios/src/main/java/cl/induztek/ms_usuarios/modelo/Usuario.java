@@ -1,5 +1,7 @@
 package cl.induztek.ms_usuarios.modelo;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 
 @Entity
@@ -16,10 +18,18 @@ public class Usuario {
     @Column(unique = true, nullable = false)
     private String correo;
 
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String clave;
+
     private String rol;
     private boolean activo = true;
     private Long clienteId;
+
+    @JsonIgnore
+    private String codigoRecuperacion;
+
+    @JsonIgnore
+    private Long codigoExpira;
 
     public Usuario() {}
 
@@ -48,4 +58,8 @@ public class Usuario {
     public void setActivo(boolean activo) { this.activo = activo; }
     public Long getClienteId() { return clienteId; }
     public void setClienteId(Long clienteId) { this.clienteId = clienteId; }
+    public String getCodigoRecuperacion() { return codigoRecuperacion; }
+    public void setCodigoRecuperacion(String codigoRecuperacion) { this.codigoRecuperacion = codigoRecuperacion; }
+    public Long getCodigoExpira() { return codigoExpira; }
+    public void setCodigoExpira(Long codigoExpira) { this.codigoExpira = codigoExpira; }
 }
