@@ -15,3 +15,22 @@ POST http://localhost:8081/usuarios/restablecer
 Content-Type: application/json
 
 {"correo":"faraneda@induztek.cl","nuevaClave":"terralog123"}
+
+
+###
+POST http://localhost:8081/usuarios/login
+Content-Type: application/json
+
+{"correo":"faraneda@induztek.cl","clave":"terralog123"}
+
+###
+POST http://localhost:8081/usuarios/recuperar/solicitar
+Content-Type: application/json
+
+{"correo":"faraneda@induztek.cl"}
+
+###
+POST http://localhost:8081/usuarios/recuperar/confirmar
+Content-Type: application/json
+
+{"correo":"faraneda@induztek.cl","codigo":"PEGA_AQUI_EL_CODIGO","nuevaClave":"nueva1234"}
